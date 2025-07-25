@@ -11,46 +11,42 @@ library(ggrastr)
 library(ggtree)
 library(castor)
 
-library(ComplexHeatmap)
-library(speckle)
-library(limma)
-library(rhdf5)
-library(scales)
-
-library(Matrix)
-library(ggplot2)
-library(pheatmap)
-library(dplyr)
-library(data.table)
-library(data.table)
-library(ggrastr)
-library(dplyr)
-library(tidyverse)
-library(ggrastr)
-library(anndata)
-
-library(dplyr)
-library(tidyverse)
-library(DESeq2)
-library(ggplot2)
-library(glue)
-library(ggrepel)
-library(ggpubr)
-library(rstatix)
-library(speckle)
-library(limma)
-library(rhdf5)
-library(anndata)
-library(scales)
-library(ggrastr)
-library(ComplexHeatmap)
-
-
+# library(ComplexHeatmap)
+# library(speckle)
+# library(limma)
+# library(rhdf5)
+# library(scales)
+#
+# library(Matrix)
+# library(ggplot2)
+# library(pheatmap)
+# library(dplyr)
+# library(data.table)
+# library(data.table)
+# library(ggrastr)
+# library(dplyr)
+# library(tidyverse)
+# library(ggrastr)
+# library(anndata)
+#
+# library(dplyr)
+# library(tidyverse)
+# library(DESeq2)
+# library(ggplot2)
+# library(glue)
+# library(ggrepel)
+# library(ggpubr)
+# library(rstatix)
+# library(speckle)
+# library(limma)
+# library(rhdf5)
+# library(anndata)
+# library(scales)
+# library(ggrastr)
+# library(ComplexHeatmap)
 
 
 data_folder<- '/projects/home/adey01/projects/CAR_Surface_Target/paper_dump/'
-
-
 
 generate_dotplot <- function(data, genes, group_var, min_expr = 0, save_name, width, height, transpose = FALSE) {
   expr_mat <- as.matrix(data$X[, genes])
@@ -67,7 +63,7 @@ generate_dotplot <- function(data, genes, group_var, min_expr = 0, save_name, wi
     group_by(gene, !!sym(group_var)) %>%
     summarise(
       pct_expr = mean(expr > min_expr) * 100,
-      avg_expr = mean(expr),
+      avg_expr = mean(expr[expr>min_expr]),
       .groups = "drop"
     ) %>%
     mutate(avg_expr = ifelse(is.na(avg_expr), 0, avg_expr)) %>%
@@ -95,3 +91,5 @@ generate_dotplot <- function(data, genes, group_var, min_expr = 0, save_name, wi
 
   ggsave(save_name, p, width = width, height = height, dpi = 800)
 }
+
+

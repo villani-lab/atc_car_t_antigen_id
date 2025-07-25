@@ -1,68 +1,96 @@
 
-
 setwd(data_folder)
 
-df<- read.csv("PTC_final_results.csv")
+data<- read_h5ad('thyroid_cancer_all_cells.h5ad')
 
-df<- df %>% filter(log2FoldChange>0)
-df$highlight <- "grey"
-df$highlight[df$percent_non_zero_cells > 20 & df$log2FoldChange > 3] <- "#f15a29"
-df$highlight[df$percent_non_zero_cells > 20 & df$log2FoldChange > 3 & df$surface_coding == TRUE] <- "#8dc63f"
+meta_data <- data$obs
+meta_data$UMAP1 <- data$obsm$X_umap[,1]
+meta_data$UMAP2 <- data$obsm$X_umap[,2]
+meta_data$source<- factor(meta_data$source, levels= c('PW_NC_Progression', 'HL_SA_Dediff', 'RM_internal',
+                                                      'LL_JCI_Transformation', 'YT_Fr_Ecosystems'))
 
-df$label <- ifelse(df$gene %in% df$gene[df$percent_non_zero_cells > 20 & df$log2FoldChange > 3 & df$surface_coding == TRUE], df$gene, NA)
+dataset_colors <- c("#b23a48", "#62b6cb", "#f36e98", "#78b177", "#9862a2")
 
-ggplot(df, aes(x = percent_non_zero_cells, y = log2FoldChange)) +
-  geom_point(aes(color = highlight)) +
-  scale_color_identity() +
-  geom_hline(yintercept = 3, linetype = "dashed", color = "black") +
-  geom_vline(xintercept = 20, linetype = "dashed", color = "black") +
-  geom_label_repel(aes(label = label), max.overlaps = Inf, force=20) +
+meta_data <- meta_data %>% arrange(source)
+p <- ggplot(data=meta_data, aes(x=UMAP1, y=UMAP2, color=source)) +
+  scale_color_manual(values = dataset_colors)+
+  rasterize(geom_point(size=0.0005, alpha=0.6, shape=16)) +
+  theme_classic(base_size=20) +
+  theme(axis.text = element_blank())
+
+ggsave(filename = "Supp_Fig_2A_thyroid_data_dataset_UMAP.pdf", plot = p,
+       width =15, height = 11, dpi = 1000, bg = "transparent")
+
+ggplot(meta_data, aes(x = cell_type, fill = source)) +
+  scale_fill_manual(values = dataset_colors) +
+  geom_bar(position = "fill") +
   theme_classic() +
-  xlab("Malignant or EMT Cells") +
-  ylab("log2 Fold Change") +
-  ggtitle("Gene Expression Dotplot")
+  ylab("Proportion") +
+  xlab("Disease") +
+  ggtitle("Source Composition by Disease") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
-ggsave(filename = "Supp_2A_PTC_LFC_dotplot.pdf",
-       width = 4, height = 4, dpi = 600, bg = "transparent")
-##########################################
-
-data<- read_h5ad("healthy_atlas.h5ad")
-meta_data<- data$obs
-tissue_groups <- c(
-    "Liver", "Kidney", "Pancreas", "Heart", "Brain", "Adrenal_gland", "Thyroid_gland",
-    "Skin", "Esophagus", "Trachea", "Lung", "Tongue", "Eye", "Serous_membranes",
-    "Mammary", "Salivary_gland", "Stomach", "Small_intestine", "Large_intestine",
-    "Gallbladder", "Bladder", "Ureter", "Uterus", "Fallopian_tube", "Prostate", "Muscle",
-    "Fat", "Vasculature", "Bone_marrow", "Spleen", "Lymph_node", "Thymus", "Blood"
-)
-
-data$obs$broad_categories<- factor(data$obs$broad_categories, levels= tissue_groups)
+ggsave('Supp_Fig_2B_thyroid_data_cell_type_dataset_comps.pdf', width=5, height=5)
 
 
-genes_of_interest <- rev(c("DCSTAMP","GABRB2", "IGSF1", "CLDN16",  "TSHR", "DUOX2", "SLC34A2", "MUC15", "B2M", "ACTB", "GAPDH"))
-generate_dotplot(data, genes = genes_of_interest, group_var = "broad_categories", save_name= 'Supp_Fig_2C_PTC_healthy_atlas_top_hits_dotplot.pdf', width=8, height=3)
 
-#######
+ggplot(meta_data, aes(x = sample, fill = cell_type)) +
+  scale_fill_manual(values = cluster_colors) +
+  geom_bar(position = "fill") +
+  theme_classic() +
+  ylab("Proportion") +
+  xlab("Disease") +
+  facet_grid(. ~ condition+sample, scales = "free_x") +
+  ggtitle("Source Composition by Disease") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
-data<- read_h5ad("healthy_immune_atlas.h5ad")
-meta_data<- data$obs
+ggsave('Supp_Fig_2C_thyroid_data_sample_cell_type_comps.pdf', width=15, height=5)
 
-data$obs$broad_categories<- factor(data$obs$broad_categories, levels= c("T cells","NK cells", "B cells", "Plasma cells",
-                                                                        "Monocytes_Macrophages", "Dendritic cells",  "Neutrophils",
-                                                                        "Mast cells","Erythroid cells", "Stem and Progenitor cells"))
+##########################
 
-genes_of_interest <- rev(c("DCSTAMP","GABRB2", "IGSF1", "CLDN16",  "TSHR", "DUOX2", "SLC34A2", "MUC15" ,"PTPRC", "CD3D", "NCAM1","FCGR3A", "MS4A1", "JCHAIN", "CD14", "LYZ",   "CLEC10A", "FCER1A","MPO", "TPSAB1" ,"GYPA", "CD34"))
-generate_dotplot(data, genes = genes_of_interest, group_var = "broad_categories", save_name= 'Supp_Fig_2D_PTC_healthy_immune_atlas_top_hits_dotplot.pdf', width=4, height=6)
+data<- read_h5ad('thyroid_cancer_epithelial_cells.h5ad')
 
-###########
-data<- read_h5ad('/projects/home/adey01/projects/CAR_Surface_Target/healthy_atlas/healthy_bulk_blood.h5ad')
+meta_data <- data$obs
+meta_data$UMAP1 <- data$obsm$X_umap[,1]
+meta_data$UMAP2 <- data$obsm$X_umap[,2]
+meta_data$cell_type <- as.character(meta_data$cell_type)
+meta_data$source<- factor(meta_data$source, levels= c('PW_NC_Progression', 'HL_SA_Dediff', 'RM_internal',
+                                                      'LL_JCI_Transformation', 'YT_Fr_Ecosystems'))
 
-genes_of_interest <- rev(c("DCSTAMP","GABRB2", "IGSF1", "CLDN16",  "TSHR", "DUOX2", "SLC34A2", "MUC15","PTPRC", "CD3D", "NCAM1","FCGR3A", "MS4A1", "JCHAIN", "CD14", "LYZ",   "CLEC10A", "FCER1A","MPO", "TPSAB1" ,"GYPA", "CD34"))
-generate_dotplot(data, genes = genes_of_interest, group_var = "dataset", save_name= 'PTC_healthy_bulk_blood_top_hits_dotplot.pdf', width=3, height=8)
+dataset_colors <- c("#b23a48", "#62b6cb", "#f36e98", "#78b177", "#9862a2")
+cluster_colors<- c("#f05006", "#40916c", "#fca00c", '#ce763b', '#473335')
 
-#############
 
-data<- read_h5ad("/projects/home/adey01/projects/CAR_Surface_Target/analysis/ATC_PTC_healthy_final/epithelial_cells_r2/pb/epithelial_cells_r2_final.h5ad")
-data<- data[data$obs$condition=='PTC',]
-generate_dotplot(data, genes = c("CLDN16", "DCSTAMP", "DUOX2", "GABRB2", "IGSF1", "MUC15", "SLC34A2", "TSHR"), group_var = "sample", save_name= 'PTC_per_patient_top_hits_dotplot.pdf', width=8, height=6)
-#####################
+
+p <- ggplot(data=meta_data, aes(x=UMAP1, y=UMAP2, color=source)) +
+  scale_color_manual(values = dataset_colors)+
+  rasterize(geom_point(size=0.005, alpha=0.8, shape=16)) +
+  theme_classic(base_size=20) +
+  theme(axis.text = element_blank())
+
+ggsave(filename = "Supp_Fig_2D_thyroid_epi_data_dataset_UMAP.pdf", plot = p,
+       width = 10, height = 7, dpi = 600, bg = "transparent")
+
+
+ggplot(meta_data, aes(x = cell_type, fill = source)) +
+  scale_fill_manual(values = dataset_colors) +
+  geom_bar(position = "fill") +
+  theme_classic() +
+  ylab("Proportion") +
+  xlab("Disease") +
+  ggtitle("Source Composition by Disease")
+
+ggsave('Supp_Fig_2E_thyroid_epi_data_dataset_cell_type_comps.pdf', width=5, height=5)
+
+
+ggplot(meta_data, aes(x = sample, fill = cell_type)) +
+  geom_bar(position = "fill") +
+  theme_classic() +
+  ylab("Proportion") +
+  xlab("Disease") +
+  ggtitle("Source Composition by Disease")+
+  facet_grid(. ~ condition+sample, scales = "free_x") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+ggsave('Supp_Fig_2F_thyroid_epi_data_sample_cell_type_comps.pdf', width=15, height=5)
+

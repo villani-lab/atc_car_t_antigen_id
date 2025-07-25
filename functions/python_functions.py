@@ -38,3 +38,4 @@ def pseudobulk(data, sample_label, cluster_label, extra_var, additional_metadata
     adata = sc.AnnData(X=count_mtx.T, obs=meta_mtx, var=pd.DataFrame(index=cols))
     sc.write(f"{save_path}_pseudobulk_counts.h5ad", adata)
     print(f'Saved all files in {save_path}')
+

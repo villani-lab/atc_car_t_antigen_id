@@ -240,7 +240,7 @@ matrix= sp.csc_matrix(matrix)
 
 data= ad.AnnData(matrix.transpose(), pd.DataFrame({'barcodekey': obs_names}).set_index('barcodekey'), pd.DataFrame({'featurekey':var_names}).set_index('featurekey'))
 data.raw= data
-sc.pp.normalize_total(data)
+sc.pp.normalize_total(data, target_sum=1e5)
 sc.pp.log1p(data)
 data.obs['dataset']= 'GTEx_Whole_Blood_bulkRNASeq'
 data.write(data_folder + 'healthy_bulk_blood.h5ad')
