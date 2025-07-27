@@ -121,8 +121,10 @@ ggsave('Fig_1F_thyroid_epi_data_condition_cell_type_comps.pdf', width=15, height
 
 
 data_temp<- data[data$obs$cell_type != 'Doublets']
-genes_of_interest<- c("EPCAM","PAX8", "TG", "TSHR", "TPO", "FN1",  "VCAN", "ZEB2", "FAP", "COL1A2", "TGFB1", "MMP14")
-generate_dotplot(data_temp, genes = genes_of_interest, group_var = "condition_cell_type", save_name= 'Fig_1G_thyroid_epi_data_cell_type_marker_genes.pdf', width=4, height=6)
+genes_of_interest<- c("EPCAM","PAX8", "TG", "TSHR", "TPO", "DUSP6", "MDK", "FN1", "S100A4", "TGFB1", "MMP14",  "COL1A2","ZEB2", "VCAN" )
+generate_dotplot(data_temp, genes = genes_of_interest, group_var = "condition_cell_type",
+                 save_name= 'Fig_1G_thyroid_epi_data_cell_type_marker_genes.pdf', width=3.25, height=5)
+
 
 ########################################################################################################################
 tree <- read.tree("/projects/home/adey01/projects/CAR_Surface_Target/analysis/ATC_PTC_healthy_final/epithelial_cells_r2/inferCNV/infercnv.observations_dendrogram.txt")

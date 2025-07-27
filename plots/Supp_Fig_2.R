@@ -94,3 +94,6 @@ ggplot(meta_data, aes(x = sample, fill = cell_type)) +
 
 ggsave('Supp_Fig_2F_thyroid_epi_data_sample_cell_type_comps.pdf', width=15, height=5)
 
+################
+
+plot_gene_expression_umap(data, genes= c("TSHR","TPO","FN1", "DUSP6"), "Supp_Fig_2G_thyroid_epi_feature_plots.pdf")
