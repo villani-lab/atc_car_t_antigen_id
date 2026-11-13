@@ -14,8 +14,8 @@ EXCLUDE_CELLS=analysis/trajectory/ATC09_mucosal_cells_excluded.csv \
 SPACE=$D/state_space/cell_space.h5ad N_SEEDS=20 \
   python analysis/trajectory/epi_v5_cell_balanced_patient_test.py
 
-# 3. ForceAtlas2 layout + placement of the remaining cells (writes all_cells_fa_coordinates.csv)
-RUN_DIR=$D python plots/Figure_1/epi_v5_cells_fa_project_figures.py
+# 3. ForceAtlas2 layout + placement of the remaining cells (writes all_cells_fa_coordinates.csv, used by the figure scripts)
+RUN_DIR=$D python analysis/trajectory/epi_v5_cells_fa_layout.py
 ```
 
 Files

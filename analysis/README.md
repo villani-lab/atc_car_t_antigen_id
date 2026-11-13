@@ -12,8 +12,8 @@ repository root; all inputs and outputs are under `data/`. Scripts are listed in
 | | `atc_mesench_2clust.py` → `atc_mesench_more_clust.py` → `atc_mesench_merge13.py` | ATC mesenchymal-dedifferentiated sub-states (Supp. Fig. 5) |
 | `DE/` | `dediff4_HTA_prep_ATC.py` → `dediff4_HTA_DEGs_ATC.R`; `dediff4_HTA_DEGs.R PTC`; `dediff4_pct_PTC.py` | all dedifferentiated subsets vs HTA, ATC and PTC (Fig. 2A, Supp. Fig. 3, 4A–C, 4E) |
 | | `mesench_HTA_prep_v5.py` → `mesench_HTA_DEGs_v5.R`; `pct_isg.py` → `mesench_HTA_DEGs_ISG.R` | mesenchymal-dedifferentiated and ISG-high vs HTA (Supp. Fig. 4D) |
-| | `mesench_ptc_atc_pseudobulk_v5.py` | ATC vs PTC pseudobulk for the volcano (Supp. Fig. 2F) |
+| | `mesench_ptc_atc_pseudobulk_v5.py` → `mesench_ptc_atc_deseq2_v5.R` | ATC vs PTC DESeq2 within mesenchymal dedifferentiated cells (Supp. Fig. 2F) |
 | `trajectory/` | see [trajectory/README.md](trajectory/README.md) | Palantir pseudotime, patient-level test, ForceAtlas2 layout (Fig. 1I–L) |
-| `infercnv/` | `infercnv_build_inputs.R` → `infercnv_run.R` | inferCNV on ATC cells vs healthy reference (Supp. Fig. 2I) |
+| `infercnv/` | `infercnv_build_inputs.R` → `infercnv_run.R` → `infercnv_replot_hcl.R` | inferCNV on ATC cells vs healthy reference; heatmap with hierarchical clustering + dendrogram (Supp. Fig. 2I) |
 | `visium/` | `gse250521_atc_visium_process.py` | processed GSE250521 ATC Visium sections (Fig. 2D, Supp. Fig. 5D) |
 | `original_submission/` | `build_HTA.py`, `prepare_for_DEGs.py`, `DEGs.R` | original-submission versions, kept for reference |
