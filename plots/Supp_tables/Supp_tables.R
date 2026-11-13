@@ -17,9 +17,9 @@ library(readr)
 library(purrr)
 
 
-setwd('/projects/home/adey01/projects/CAR_Surface_Target/final_figures')
+setwd('data/final_figures')
 
-data<- read_h5ad("/projects/home/adey01/projects/CAR_Surface_Target/healthy_atlas/healthy_atlas.h5ad")
+data<- read_h5ad("data/healthy_atlas/healthy_atlas.h5ad")
 meta_data<- data$obs
 
 supp_1 <- meta_data %>%
@@ -29,7 +29,7 @@ supp_1 <- meta_data %>%
 
 write.csv(supp_1,'supp_1.csv', row.names = FALSE)
 
-data<- read_h5ad('/projects/home/adey01/projects/CAR_Surface_Target/analysis/ATC_PTC_healthy_final/all_cells_r2/pb/all_cells_r2_final.h5ad')
+data<- read_h5ad('data/analysis/ATC_PTC_healthy_final/all_cells_r2/pb/all_cells_r2_final.h5ad')
 meta_data <- data$obs
 
 supp_2 <- meta_data %>%
@@ -54,7 +54,7 @@ supp_4 <- meta_data %>%
 write.csv(supp_4,'supp_4.csv', row.names = FALSE)
 
 ###################
-de_res<- read.csv('/projects/home/adey01/projects/CAR_Surface_Target/analysis/ATC_PTC_healthy_final/all_cells_r2/pb/filtered_de_results.csv')
+de_res<- read.csv('data/analysis/ATC_PTC_healthy_final/all_cells_r2/pb/filtered_de_results.csv')
 
 # Rename featurekey to gene
 df <- de_res %>% rename(gene = featurekey)
@@ -121,7 +121,7 @@ write_csv(final_df, "supp_3.csv")
 
 #############################
 
-data<- read_h5ad('/projects/home/adey01/projects/CAR_Surface_Target/analysis/ATC_PTC_healthy_final/epithelial_cells_r2/pb/epithelial_cells_r2_final.h5ad')
+data<- read_h5ad('data/analysis/ATC_PTC_healthy_final/epithelial_cells_r2/pb/epithelial_cells_r2_final.h5ad')
 meta_data <- data$obs
 
 
@@ -140,7 +140,7 @@ supp_5 <- meta_data %>%
 write.csv(supp_5,'supp_5.csv', row.names = FALSE)
 
 ##########
-de_res<- read.csv('/projects/home/adey01/projects/CAR_Surface_Target/analysis/ATC_PTC_healthy_final/epithelial_cells_r2/pb/filtered_de_results.csv')
+de_res<- read.csv('data/analysis/ATC_PTC_healthy_final/epithelial_cells_r2/pb/filtered_de_results.csv')
 
 colnames(de_res)[1]<- 'gene'
 

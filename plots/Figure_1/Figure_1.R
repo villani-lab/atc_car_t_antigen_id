@@ -127,7 +127,7 @@ generate_dotplot(data_temp, genes = genes_of_interest, group_var = "condition_ce
 
 
 ########################################################################################################################
-tree <- read.tree("/projects/home/adey01/projects/CAR_Surface_Target/analysis/ATC_PTC_healthy_final/epithelial_cells_r2/inferCNV/infercnv.observations_dendrogram.txt")
+tree <- read.tree("data/analysis/ATC_PTC_healthy_final/epithelial_cells_r2/inferCNV/infercnv.observations_dendrogram.txt")
 
 hc <- as.hclust(tree)
 cut_point <- 50

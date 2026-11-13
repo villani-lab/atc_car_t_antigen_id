@@ -47,7 +47,7 @@ library(limma)
 # library(ComplexHeatmap)
 
 
-data_folder<- '/projects/home/adey01/projects/CAR_Surface_Target/paper_dump/'
+data_folder<- 'data/'
 
 generate_dotplot <- function(data, genes, group_var, min_expr = 0, save_name, width, height,
                              transpose = FALSE, color_list =c("#ffffff","#febd68","#9d0208")) {

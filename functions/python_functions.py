@@ -5,7 +5,7 @@ import pandas as pd
 import scipy.sparse as sp
 
 
-data_folder= '/projects/home/adey01/projects/CAR_Surface_Target/paper_dump/'
+data_folder= 'data/'
 
 
 def pseudobulk(data, sample_label, cluster_label, extra_var, additional_metadata, save_path):

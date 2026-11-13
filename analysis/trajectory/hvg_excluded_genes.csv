@@ -1,0 +1,376 @@
+gene,category
+ANLN,cell cycle (Tirosh 2016 S/G2M)
+ANP32E,cell cycle (Tirosh 2016 S/G2M)
+ASPM,extended proliferation
+ATAD2,cell cycle (Tirosh 2016 S/G2M)
+AURKA,cell cycle (Tirosh 2016 S/G2M)
+AURKB,cell cycle (Tirosh 2016 S/G2M)
+BIRC5,cell cycle (Tirosh 2016 S/G2M)
+BLM,cell cycle (Tirosh 2016 S/G2M)
+BRIP1,cell cycle (Tirosh 2016 S/G2M)
+BUB1,cell cycle (Tirosh 2016 S/G2M)
+BUB1B,extended proliferation
+CASP8AP2,cell cycle (Tirosh 2016 S/G2M)
+CBX5,cell cycle (Tirosh 2016 S/G2M)
+CCNA2,extended proliferation
+CCNB1,extended proliferation
+CCNB2,cell cycle (Tirosh 2016 S/G2M)
+CCNE1,extended proliferation
+CCNE2,cell cycle (Tirosh 2016 S/G2M)
+CCNF,extended proliferation
+CDC20,cell cycle (Tirosh 2016 S/G2M)
+CDC25A,extended proliferation
+CDC25C,cell cycle (Tirosh 2016 S/G2M)
+CDC45,cell cycle (Tirosh 2016 S/G2M)
+CDC6,cell cycle (Tirosh 2016 S/G2M)
+CDCA2,cell cycle (Tirosh 2016 S/G2M)
+CDCA3,cell cycle (Tirosh 2016 S/G2M)
+CDCA4,extended proliferation
+CDCA5,extended proliferation
+CDCA7,cell cycle (Tirosh 2016 S/G2M)
+CDCA8,cell cycle (Tirosh 2016 S/G2M)
+CDK1,cell cycle (Tirosh 2016 S/G2M)
+CDKN3,extended proliferation
+CDT1,extended proliferation
+CENPA,cell cycle (Tirosh 2016 S/G2M)
+CENPE,cell cycle (Tirosh 2016 S/G2M)
+CENPF,cell cycle (Tirosh 2016 S/G2M)
+CENPK,extended proliferation
+CENPM,extended proliferation
+CENPN,extended proliferation
+CENPU,cell cycle (Tirosh 2016 S/G2M)
+CENPW,extended proliferation
+CHAF1B,cell cycle (Tirosh 2016 S/G2M)
+CHEK1,extended proliferation
+CKAP2,cell cycle (Tirosh 2016 S/G2M)
+CKAP2L,cell cycle (Tirosh 2016 S/G2M)
+CKAP5,cell cycle (Tirosh 2016 S/G2M)
+CKS1B,cell cycle (Tirosh 2016 S/G2M)
+CKS2,cell cycle (Tirosh 2016 S/G2M)
+CLSPN,cell cycle (Tirosh 2016 S/G2M)
+CTCF,cell cycle (Tirosh 2016 S/G2M)
+DEPDC1,extended proliferation
+DEPDC1B,extended proliferation
+DHFR,extended proliferation
+DIAPH3,extended proliferation
+DLGAP5,cell cycle (Tirosh 2016 S/G2M)
+DSCC1,cell cycle (Tirosh 2016 S/G2M)
+DTL,cell cycle (Tirosh 2016 S/G2M)
+E2F1,extended proliferation
+E2F8,cell cycle (Tirosh 2016 S/G2M)
+ECT2,cell cycle (Tirosh 2016 S/G2M)
+ESCO2,extended proliferation
+EXO1,cell cycle (Tirosh 2016 S/G2M)
+FAM64A,cell cycle (Tirosh 2016 S/G2M)
+FAM83D,extended proliferation
+FEN1,cell cycle (Tirosh 2016 S/G2M)
+FOXM1,extended proliferation
+G2E3,cell cycle (Tirosh 2016 S/G2M)
+GAS2L3,cell cycle (Tirosh 2016 S/G2M)
+GINS1,extended proliferation
+GINS2,cell cycle (Tirosh 2016 S/G2M)
+GINS4,extended proliferation
+GMNN,cell cycle (Tirosh 2016 S/G2M)
+GTSE1,cell cycle (Tirosh 2016 S/G2M)
+H2AFX,extended proliferation
+H2AFZ,extended proliferation
+HELLS,cell cycle (Tirosh 2016 S/G2M)
+HIST1H1A,histone
+HIST1H1B,histone
+HIST1H1C,histone
+HIST1H1D,histone
+HIST1H1E,histone
+HIST1H1T,histone
+HIST1H2AA,histone
+HIST1H2AB,histone
+HIST1H2AC,histone
+HIST1H2AD,histone
+HIST1H2AE,histone
+HIST1H2AG,histone
+HIST1H2AH,histone
+HIST1H2AI,histone
+HIST1H2AJ,histone
+HIST1H2AK,histone
+HIST1H2AL,histone
+HIST1H2AM,histone
+HIST1H2BA,histone
+HIST1H2BB,histone
+HIST1H2BC,histone
+HIST1H2BD,histone
+HIST1H2BE,histone
+HIST1H2BF,histone
+HIST1H2BG,histone
+HIST1H2BH,histone
+HIST1H2BI,histone
+HIST1H2BJ,histone
+HIST1H2BK,histone
+HIST1H2BL,histone
+HIST1H2BM,histone
+HIST1H2BN,histone
+HIST1H2BO,histone
+HIST1H3A,histone
+HIST1H3B,histone
+HIST1H3C,histone
+HIST1H3D,histone
+HIST1H3E,histone
+HIST1H3F,histone
+HIST1H3G,histone
+HIST1H3H,histone
+HIST1H3I,histone
+HIST1H3J,histone
+HIST1H4A,histone
+HIST1H4B,histone
+HIST1H4C,histone
+HIST1H4D,histone
+HIST1H4E,histone
+HIST1H4F,histone
+HIST1H4H,histone
+HIST1H4I,histone
+HIST1H4J,histone
+HIST1H4K,histone
+HIST1H4L,histone
+HIST2H2AA3,histone
+HIST2H2AA4,histone
+HIST2H2AB,histone
+HIST2H2AC,histone
+HIST2H2BE,histone
+HIST2H2BF,histone
+HIST2H3A,histone
+HIST2H3C,histone
+HIST2H3D,histone
+HIST2H3PS2,histone
+HIST2H4A,histone
+HIST2H4B,histone
+HIST3H2A,histone
+HIST3H2BB,histone
+HIST3H3,histone
+HIST4H4,histone
+HJURP,cell cycle (Tirosh 2016 S/G2M)
+HMGB2,cell cycle (Tirosh 2016 S/G2M)
+HMGN2,extended proliferation
+HMMR,cell cycle (Tirosh 2016 S/G2M)
+HN1,cell cycle (Tirosh 2016 S/G2M)
+JPT1,cell cycle (Tirosh 2016 S/G2M)
+KIAA0101,extended proliferation
+KIF11,cell cycle (Tirosh 2016 S/G2M)
+KIF14,extended proliferation
+KIF15,extended proliferation
+KIF18A,extended proliferation
+KIF18B,extended proliferation
+KIF20A,extended proliferation
+KIF20B,cell cycle (Tirosh 2016 S/G2M)
+KIF22,extended proliferation
+KIF23,cell cycle (Tirosh 2016 S/G2M)
+KIF2C,cell cycle (Tirosh 2016 S/G2M)
+KIF4A,extended proliferation
+KIFC1,extended proliferation
+KNSTRN,extended proliferation
+LBR,cell cycle (Tirosh 2016 S/G2M)
+MAD2L1,extended proliferation
+MCM10,extended proliferation
+MCM2,cell cycle (Tirosh 2016 S/G2M)
+MCM3,extended proliferation
+MCM4,cell cycle (Tirosh 2016 S/G2M)
+MCM5,cell cycle (Tirosh 2016 S/G2M)
+MCM6,cell cycle (Tirosh 2016 S/G2M)
+MCM7,extended proliferation
+MELK,extended proliferation
+MKI67,cell cycle (Tirosh 2016 S/G2M)
+MND1,extended proliferation
+MRPL36,cell cycle (Tirosh 2016 S/G2M)
+MSH2,cell cycle (Tirosh 2016 S/G2M)
+MT-ATP6,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-ATP8,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-CO1,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-CO2,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-CO3,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-CYB,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-ND1,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-ND2,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-ND3,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-ND4,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-ND4L,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-ND5,mitochondrial/ribosomal/metallothionein/MTRNR
+MT-ND6,mitochondrial/ribosomal/metallothionein/MTRNR
+MT1A,mitochondrial/ribosomal/metallothionein/MTRNR
+MT1B,mitochondrial/ribosomal/metallothionein/MTRNR
+MT1E,mitochondrial/ribosomal/metallothionein/MTRNR
+MT1F,mitochondrial/ribosomal/metallothionein/MTRNR
+MT1G,mitochondrial/ribosomal/metallothionein/MTRNR
+MT1H,mitochondrial/ribosomal/metallothionein/MTRNR
+MT1HL1,mitochondrial/ribosomal/metallothionein/MTRNR
+MT1M,mitochondrial/ribosomal/metallothionein/MTRNR
+MT1X,mitochondrial/ribosomal/metallothionein/MTRNR
+MT2A,mitochondrial/ribosomal/metallothionein/MTRNR
+MT3,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L1,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L10,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L11,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L12,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L13,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L2,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L3,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L4,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L5,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L6,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L7,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L8,mitochondrial/ribosomal/metallothionein/MTRNR
+MTRNR2L9,mitochondrial/ribosomal/metallothionein/MTRNR
+MYBL2,extended proliferation
+NASP,cell cycle (Tirosh 2016 S/G2M)
+NCAPD2,cell cycle (Tirosh 2016 S/G2M)
+NCAPD3,extended proliferation
+NCAPG,extended proliferation
+NCAPG2,extended proliferation
+NCAPH,extended proliferation
+NDC80,cell cycle (Tirosh 2016 S/G2M)
+NEK2,cell cycle (Tirosh 2016 S/G2M)
+NUF2,cell cycle (Tirosh 2016 S/G2M)
+NUSAP1,cell cycle (Tirosh 2016 S/G2M)
+OIP5,extended proliferation
+ORC6,extended proliferation
+PBK,extended proliferation
+PCLAF,extended proliferation
+PCNA,cell cycle (Tirosh 2016 S/G2M)
+PIMREG,cell cycle (Tirosh 2016 S/G2M)
+PKMYT1,extended proliferation
+PLK1,extended proliferation
+PLK4,extended proliferation
+POLA1,cell cycle (Tirosh 2016 S/G2M)
+POLD3,cell cycle (Tirosh 2016 S/G2M)
+POLE2,extended proliferation
+POLR1B,cell cycle (Tirosh 2016 S/G2M)
+PRC1,extended proliferation
+PRIM1,cell cycle (Tirosh 2016 S/G2M)
+PSRC1,cell cycle (Tirosh 2016 S/G2M)
+PTTG1,extended proliferation
+RACGAP1,extended proliferation
+RAD51,cell cycle (Tirosh 2016 S/G2M)
+RAD51AP1,cell cycle (Tirosh 2016 S/G2M)
+RANGAP1,cell cycle (Tirosh 2016 S/G2M)
+RFC2,cell cycle (Tirosh 2016 S/G2M)
+RPA2,cell cycle (Tirosh 2016 S/G2M)
+RPL10,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL10A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL10L,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL11,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL12,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL13,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL13A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL14,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL15,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL17,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL17-C18orf32,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL18,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL18A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL19,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL21,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL22,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL22L1,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL23,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL23A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL24,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL26,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL26L1,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL27,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL27A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL28,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL29,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL3,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL30,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL31,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL32,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL34,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL34-AS1,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL35,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL35A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL36,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL36A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL36A-HNRNPH2,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL36AL,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL37,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL37A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL38,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL39,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL39L,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL3L,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL4,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL41,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL5,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL6,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL7,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL7A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL7L1,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL8,mitochondrial/ribosomal/metallothionein/MTRNR
+RPL9,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS10,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS10-NUDT3,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS10P7,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS11,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS12,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS13,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS14,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS15,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS15A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS16,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS17,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS17L,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS18,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS19,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS19BP1,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS2,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS20,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS21,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS23,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS24,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS25,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS26,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS27,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS27A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS27L,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS28,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS29,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS3,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS3A,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS4X,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS4Y1,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS4Y2,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS5,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS6,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS7,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS8,mitochondrial/ribosomal/metallothionein/MTRNR
+RPS9,mitochondrial/ribosomal/metallothionein/MTRNR
+RRM1,cell cycle (Tirosh 2016 S/G2M)
+RRM2,cell cycle (Tirosh 2016 S/G2M)
+SGO1,extended proliferation
+SGO2,extended proliferation
+SHCBP1,extended proliferation
+SKA1,extended proliferation
+SKA2,extended proliferation
+SKA3,extended proliferation
+SLBP,cell cycle (Tirosh 2016 S/G2M)
+SMC2,extended proliferation
+SMC4,cell cycle (Tirosh 2016 S/G2M)
+SPC24,extended proliferation
+SPC25,extended proliferation
+STMN1,extended proliferation
+TACC3,cell cycle (Tirosh 2016 S/G2M)
+TIPIN,cell cycle (Tirosh 2016 S/G2M)
+TK1,extended proliferation
+TMPO,cell cycle (Tirosh 2016 S/G2M)
+TOP2A,cell cycle (Tirosh 2016 S/G2M)
+TPX2,cell cycle (Tirosh 2016 S/G2M)
+TROAP,extended proliferation
+TTK,cell cycle (Tirosh 2016 S/G2M)
+TUBA1B,extended proliferation
+TUBB4B,cell cycle (Tirosh 2016 S/G2M)
+TYMS,cell cycle (Tirosh 2016 S/G2M)
+UBE2C,cell cycle (Tirosh 2016 S/G2M)
+UBE2S,extended proliferation
+UBE2T,extended proliferation
+UBR7,cell cycle (Tirosh 2016 S/G2M)
+UHRF1,cell cycle (Tirosh 2016 S/G2M)
+UNG,cell cycle (Tirosh 2016 S/G2M)
+USP1,cell cycle (Tirosh 2016 S/G2M)
+WDR76,cell cycle (Tirosh 2016 S/G2M)
+ZWINT,extended proliferation
