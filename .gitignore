@@ -2,3 +2,4 @@ __pycache__/
 data/*
 !data/README.md
 figures/
+tables/
