@@ -23,7 +23,7 @@ def cat_series(g):
     return pd.Categorical.from_codes(codes, cats)
 
 
-# ---- S6: marker genes for the five epithelial subsets (AUROC; pseudobulk limma log2FC and BH-adjusted P), logFC > 0 & adj P < 0.1
+# ---- S6: marker genes for the five epithelial subsets (AUROC; pseudobulk limma log2FC and BH-adjusted P), logFC > 0.5 & adj P < 0.1
 def tableS6():
     p = f"{V5}/pseudobulk_markers_annot/epithelial_scsn_annot_markers.h5ad"
     f = h5py.File(p, "r")
@@ -37,10 +37,10 @@ def tableS6():
         lfc   = cm[f'{c}:pseudobulk_log_fold_change']
         adj   = cm[f'{c}:pseudobulk_adj_p_val']
         d = pd.DataFrame({'genes': genes, 'auroc': auroc, 'pseudobulk_log2FC': lfc, 'adj_p_val': adj})
-        d = d[(d['pseudobulk_log2FC'] > 0) & (d['adj_p_val'] < 0.1)].copy()
+        d = d[(d['pseudobulk_log2FC'] > 0.5) & (d['adj_p_val'] < 0.1)].copy()
         d = d.sort_values('pseudobulk_log2FC', ascending=False).reset_index(drop=True)
         blocks[name] = d
-        print(f"[S6] {name}: {len(d)} marker genes (pb limma logFC>0 & pb adj_p<0.1)", flush=True)
+        print(f"[S6] {name}: {len(d)} marker genes (pb limma logFC>0.5 & pb adj_p<0.1)", flush=True)
     maxlen = max(len(v) for v in blocks.values())
     wide = pd.concat({name: blocks[name].reindex(range(maxlen)) for name in CLUST_ORDER}, axis=1)
     wide.to_csv(f"{OUT}/TableS6_epithelial_subset_markers.csv")
@@ -133,24 +133,56 @@ def cancer_group(t):
                             'large intestine', 'endometrial', 'ovarian', 'fallopian', 'prostate']): return 'Adenocarcinoma'
     return 'Other cancer'
 
+# same tissue -> organ-system mapping as Fig. 2C (plots/Figure_2/Figure_2.py, fig2C)
 def normal_system(m):
-    m = str(m).lower().strip()
-    T = [('heart','Heart'),('parathyroid','Thyroid_gland'),('thyroid','Thyroid_gland'),('throat','Muscle'),
-         ('epiglottis','Muscle'),('smooth muscle','Smooth_muscle'),('skeletal muscle','Muscle'),
-         ('bone marrow','Bone_marrow'),('spinal','Spinal_cord'),('nerve','Nerve'),('plexus','Nerve'),
-         ('brain','Brain'),('cerebell','Brain'),('testis','Testis'),('seminiferous','Testis'),('ovary','Ovary'),
-         ('vagina','Vagina'),('epididymis','Male_accessory_glands'),('prostate','Prostate'),('uterus','Uterus'),
-         ('cervix','Uterus'),('fallopian','Fallopian_tube'),('mammary','Mammary'),('breast','Mammary'),
-         ('tonsil','Tonsil'),('liver','Liver'),('gall','Gallbladder'),('bile','Gallbladder'),('kidney','Kidney'),
-         ('renal','Kidney'),('ureter','Ureter'),('bladder','Bladder'),('lung','Lung'),('trachea','Trachea'),
-         ('esophagus','Esophagus'),('stomach','Stomach'),('pancreas','Pancreas'),('spleen','Spleen'),
-         ('thymus','Thymus'),('lymph node','Lymph_node'),('blood','Blood'),('fat','Fat'),('adipose','Fat'),
-         ('tongue','Tongue'),('salivary','Salivary_gland'),('adrenal','Adrenal_gland'),('skin','Skin'),
-         ('colon','Large_intestine'),('rectum','Large_intestine'),('duodenum','Small_intestine'),
-         ('ileum','Small_intestine'),('jejunum','Small_intestine'),('small intestine','Small_intestine'),
-         ('large intestine','Large_intestine')]
-    for k, v in T:
-        if k in m: return v
+    m=str(m).lower().strip()
+    if 'heart' in m: return 'Heart'
+    if 'parathyroid' in m or 'thyroid' in m: return 'Thyroid_gland'
+    if 'throat' in m or 'epiglottis' in m: return 'Muscle'
+    if 'smooth muscle' in m: return 'Smooth_muscle'
+    if 'skeletal muscle' in m or m=='muscle': return 'Muscle'
+    if 'bone marrow' in m: return 'Bone_marrow'
+    if any(k in m for k in ['bone','cartilage','tendon','ligament','meniscus']): return 'Bone/Cartilage/Tendon'
+    if 'spinal' in m: return 'Spinal_cord'
+    if 'nerve' in m or 'plexus' in m: return 'Nerve'
+    if 'brain' in m or 'cerebell' in m: return 'Brain'
+    if 'testis' in m or 'seminiferous' in m: return 'Testis'
+    if 'ovary' in m: return 'Ovary'
+    if 'vagina' in m: return 'Vagina'
+    if 'epididymis' in m or 'seminal vesicle' in m or 'cowper' in m: return 'Male_accessory_glands'
+    if 'prostate' in m: return 'Prostate'
+    if 'uterus' in m or 'cervix' in m: return 'Uterus'
+    if 'fallopian' in m: return 'Fallopian_tube'
+    if 'mammary' in m or 'breast' in m: return 'Mammary'
+    if 'tonsil' in m: return 'Tonsil'
+    if 'tear' in m: return 'Tear'
+    if 'urine' in m: return 'Urine'
+    if any(k in m for k in ['nose','olfactory','sinus','turbinate']): return 'Nose'
+    if any(k in m for k in ['cochlea','tympanic','semicircular','otosteon','external ear','auditory']): return 'Ear'
+    if any(k in m for k in ['eye','corneal','iris','sclera','crystalline']): return 'Eye'
+    if any(k in m for k in ['skin','hair','nail']): return 'Skin'
+    if 'liver' in m: return 'Liver'
+    if 'gall' in m or 'bile' in m: return 'Gallbladder'
+    if 'kidney' in m or 'renal' in m: return 'Kidney'
+    if 'ureter' in m: return 'Ureter'
+    if 'bladder' in m: return 'Bladder'
+    if 'lung' in m: return 'Lung'
+    if 'trachea' in m: return 'Trachea'
+    if 'esophagus' in m: return 'Esophagus'
+    if any(k in m for k in ['stomach','cardia','fundus','antrum','pylor']): return 'Stomach'
+    if any(k in m for k in ['large intestine','ascending colon','rectum','sigmoid','transverse colon','appendix','cecum','colon']): return 'Large_intestine'
+    if any(k in m for k in ['small intestine','duodenum','ileum','jejunum']): return 'Small_intestine'
+    if 'pancreas' in m: return 'Pancreas'
+    if 'spleen' in m: return 'Spleen'
+    if 'thymus' in m: return 'Thymus'
+    if 'lymph node' in m: return 'Lymph_node'
+    if 'lymph vessel' in m or 'artery' in m or 'vein' in m: return 'Vasculature'
+    if 'blood' in m: return 'Blood'
+    if 'fat' in m or 'adipose' in m: return 'Fat'
+    if 'tongue' in m: return 'Tongue'
+    if 'salivary' in m or 'saliva' in m: return 'Salivary_gland'
+    if 'adrenal' in m: return 'Adrenal_gland'
+    if 'omentum' in m or 'pleura' in m: return 'Serous_membranes'
     return 'Other'
 
 def tableS11():
