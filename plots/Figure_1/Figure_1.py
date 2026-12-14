@@ -23,6 +23,7 @@ SEED0 = f"{RD}/balanced_cells_patient_test/seed0_cells.csv"
 EPI = f"{REV}/epithelial_scsn_scvi_v5/epithelial_scsn_annotated2.h5ad"
 FIG = "figures/Figure_1"
 PT = 'palantir_pseudotime'
+FA_S = 1.0                                         # point size (pt^2) on the FA panels 1I-1K; the sparse ATC arm needs >= ~1
 TDS = ['DIO1', 'DIO2', 'DUOX1', 'DUOX2', 'FOXE1', 'GLIS3', 'NKX2-1', 'PAX8', 'SLC26A4', 'SLC5A5', 'SLC5A8', 'TG', 'THRA', 'THRB',
        'TPO', 'TSHR']
 
@@ -55,9 +56,9 @@ def fig1I():
     t = pd.read_csv(FA_CSV, index_col=0); s0 = pd.read_csv(SEED0, index_col=0)
     xy = t[['FA_1', 'FA_2']].values; v = t[PT].values
     vmax = float(np.nanpercentile(v, 99))
-    order = np.random.default_rng(0).permutation(len(t))
+    order = np.argsort(v)                                              # latest pseudotime drawn on top
     fig, ax, cax = fa_panel()
-    sct = ax.scatter(xy[order, 0], xy[order, 1], s=0.3, c=v[order], cmap=CMAP, vmin=0, vmax=vmax, edgecolors='none', rasterized=True)
+    sct = ax.scatter(xy[order, 0], xy[order, 1], s=FA_S, c=v[order], cmap=CMAP, vmin=0, vmax=vmax, edgecolors='none', rasterized=True)
     start = s0[PT].idxmin(); si = t.index.get_loc(start)
     ax.scatter(*xy[si], s=40, marker='*', c='white', edgecolors='black', linewidths=0.5, zorder=5)
     ax.annotate('start', xy[si], xytext=(4, -6), textcoords='offset points', ha='left', va='top')
@@ -74,19 +75,22 @@ def fig1J():
                                                          '#a50026']).reversed()
     t = pd.read_csv(FA_CSV, index_col=0)
     xy = t[['FA_1', 'FA_2']].values; v = t['TDS_sc'].values
-    lim = float(np.nanpercentile(np.abs(v), 98))
+    lim = float(np.nanpercentile(np.abs(v), 98))                       # symmetric colour scale, capped at the 98th pct of |TDS|
+    print(f"[1J] TDS colour scale +/-{lim:.2f}; ATC cells median {np.median(v[t['condition'] == 'ATC']):.2f}", flush=True)
     order = np.random.default_rng(0).permutation(len(t))
     fig, ax, cax = fa_panel()
-    sct = ax.scatter(xy[order, 0], xy[order, 1], s=0.2, c=v[order], cmap=DIV_R, norm=mc.TwoSlopeNorm(0, -lim, lim),
+    sct = ax.scatter(xy[order, 0], xy[order, 1], s=FA_S, c=v[order], cmap=DIV_R, norm=mc.TwoSlopeNorm(0, -lim, lim),
                      edgecolors='none', rasterized=True)
     fa_frame(ax, xy)
-    cb = fig.colorbar(sct, cax=cax, ticks=[-lim, 0, lim]); cb.ax.set_yticklabels(['dedifferentiated', '0', 'differentiated'])
+    step = 1.0 if lim >= 1.5 else 0.5                                  # raw TDS values on the colour bar
+    ticks = np.arange(-np.floor(lim / step) * step, lim + 1e-9, step)
+    cb = fig.colorbar(sct, cax=cax, ticks=ticks, extend='both'); cb.ax.set_yticklabels([f"{x:g}" for x in ticks])
     cb.set_label('Thyroid differentiation score', labelpad=2); cb.outline.set_linewidth(0.4)
     cb.ax.tick_params(length=1.5, width=0.4, pad=1)
     save(fig, "Fig1J_FA_TDS")
 
 
-# ---- 1K: diagnosis (draw order PTC -> healthy -> ATC, alpha 0.6)
+# ---- 1K: diagnosis (draw order PTC -> healthy -> ATC; same point size and alpha 0.6 for all three)
 def fig1K():
     pubstyle.apply()
     DX = [('PTC', '#9f435b', 'PTC'), ('healthy', '#13a89e', 'Healthy'), ('ATC', '#d66340', 'ATC')]
@@ -96,7 +100,7 @@ def fig1K():
     hs = []
     for cond, colr, lab in DX:
         k = (t['condition'] == cond).values
-        ax.scatter(xy[k, 0], xy[k, 1], s=0.15 if cond == 'PTC' else 0.5, c=colr, alpha=0.6, edgecolors='none', rasterized=True)
+        ax.scatter(xy[k, 0], xy[k, 1], s=FA_S, c=colr, alpha=0.6, edgecolors='none', rasterized=True)
         hs.append(Line2D([0], [0], marker='o', ls='', markersize=3.5, markerfacecolor=colr, markeredgecolor='none',
                          label=f"{lab} ({t.loc[k, 'sample'].nunique()} patients, {k.sum():,} cells)"))
     fa_frame(ax, xy)
