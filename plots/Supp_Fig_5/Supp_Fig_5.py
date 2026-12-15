@@ -8,8 +8,8 @@ S5A-C use the ATC mesenchymal re-embedding (analysis/epithelial/atc_mesench_*); 
 """
 import os, sys
 from functools import lru_cache
-import numpy as np, scipy.sparse as sp
-from scipy.stats import pearsonr, spearmanr
+import numpy as np, pandas as pd, scipy.sparse as sp
+from scipy.stats import spearmanr
 from scipy.spatial import cKDTree
 import scanpy as sc
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -130,22 +130,35 @@ def figS5B():
     fig.savefig(f"{FIG}/SuppFig5B_pEMT_dotplot.png", dpi=200, bbox_inches='tight'); plt.close()
 
 
-# ---- S5C: IL13RA2 vs p-EMT score across IL13RA2-expressing cells (linear fit; Pearson and Spearman)
+# ---- S5C: IL13RA2 vs p-EMT score; points = IL13RA2-expressing cells (linear fit). Reported statistic = patient level:
+# pseudobulk of all cells per ATC patient (IL13RA2 = 0 cells included), IL13RA2 log2(CPM + 1) vs pseudobulk p-EMT
+# (mean of the p-EMT genes' log2(CPM + 1), each median-centred across patients); two-sided Spearman
 def figS5C():
     re = reembed()
     sc.tl.score_genes(re, [g for g in PEMT if g in re.var_names], score_name='pEMT_sc', use_raw=False)
     vec = lambda g: gvec(re, g)
     il = vec('IL13RA2'); pe = re.obs['pEMT_sc'].values
     mask = il > 0; ilm, pem = il[mask], pe[mask]
-    rp, pp = pearsonr(ilm, pem); rs, ps = spearmanr(ilm, pem)
+    C = re.layers['counts']; C = C if sp.issparse(C) else sp.csr_matrix(C)
+    cats = pd.Categorical(re.obs['sample'].astype(str).values)
+    ind = sp.csr_matrix((np.ones(re.n_obs), (cats.codes, np.arange(re.n_obs))), shape=(len(cats.categories), re.n_obs))
+    S = ind @ C; lib = np.asarray(S.sum(1)).ravel()                   # patients x genes, summed counts
+    lcpm = lambda idx: np.log2(np.asarray(S[:, idx].todense()) / lib[:, None] * 1e6 + 1)
+    il_pb = lcpm([re.var_names.get_loc('IL13RA2')]).ravel()
+    pc = lcpm([re.var_names.get_loc(g) for g in PEMT if g in re.var_names])
+    pe_pb = (pc - np.median(pc, axis=0)).mean(1)
+    rs_pt, ps_pt = spearmanr(il_pb, pe_pb)
+    pd.DataFrame({'patient': cats.categories, 'n_cells': np.asarray(ind.sum(1)).ravel().astype(int),
+                  'IL13RA2_log2CPM': il_pb, 'pEMT_pseudobulk': pe_pb}).to_csv(f"{FIG}/SuppFig5C_patient_pseudobulk.csv", index=False)
+    print(f"[S5C] patient-level Spearman rho = {rs_pt:.2f}, p = {ps_pt:.2g} (n = {len(cats.categories)} patients)", flush=True)
     fig, ax = plt.subplots(figsize=(5.2, 5))
     ax.scatter(ilm, pem, s=16, alpha=0.45, color='#3b3b6d', edgecolors='none', rasterized=True)
     b1, b0 = np.polyfit(ilm, pem, 1); xs = np.linspace(ilm.min(), ilm.max(), 50); ax.plot(xs, b1 * xs + b0, color='#e41a1c', lw=2)
     ax.set_xlabel('IL13RA2 (log-norm)'); ax.set_ylabel('p-EMT signature score')
-    ax.set_title(f'IL13RA2 vs p-EMT (IL13RA2+ cells only, n={mask.sum()})\nPearson r={rp:.2f}  Spearman rho={rs:.2f} (p={ps:.1e})', fontsize=10)
+    ax.set_title(f'IL13RA2 vs p-EMT (points: IL13RA2+ cells, n={mask.sum()})\n'
+                 f'patient-level Spearman rho={rs_pt:.2f}, p={ps_pt:.2g} (n={len(cats.categories)} patients)', fontsize=10)
     fig.tight_layout(); fig.savefig(f"{FIG}/SuppFig5C_IL13RA2_vs_pEMT.pdf", bbox_inches='tight')
     fig.savefig(f"{FIG}/SuppFig5C_IL13RA2_vs_pEMT.png", dpi=200, bbox_inches='tight'); plt.close()
-    print(f"[2e] IL13RA2+ only n={mask.sum()}: r={rp:.3f} rho={rs:.3f}", flush=True)
 
 
 # ---- S5D: IL13RA2, myCAF score and EPCAM/KRT vs distance from the nearest myCAF-high spot (ATC-1 + ATC-2, z-scored within
