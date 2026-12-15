@@ -24,7 +24,7 @@ tableS3 <- function(){
 }
 
 ## ---- S4: marker genes for the nine major lineages (AUROC + pseudobulk log2FC / P value), log2FC > 1 & P < 0.01
-## Note: the "_adj_pval" columns hold the UNADJUSTED pseudobulk limma P value (pseudobulk_p_val), as in the published table.
+## The "_pval" columns are the unadjusted pseudobulk limma P value (pseudobulk_p_val).
 tableS4 <- function(){
   de_res <- read.csv("data/analysis/ATC_PTC_healthy_final/all_cells_r2/pb/filtered_de_results.csv")
   df <- de_res %>% rename(gene = featurekey)
@@ -43,7 +43,7 @@ tableS4 <- function(){
       df %>% select(gene, all_of(auroc_col), all_of(logfc_col), all_of(pval_col)) %>%
         filter(!!sym(logfc_col) > 1, !!sym(pval_col) < 0.01) %>%
         rename(!!paste0(celltype, "_gene") := gene, !!paste0(celltype, "_auroc") := !!sym(auroc_col),
-               !!paste0(celltype, "_log2FC") := !!sym(logfc_col), !!paste0(celltype, "_adj_pval") := !!sym(pval_col))
+               !!paste0(celltype, "_log2FC") := !!sym(logfc_col), !!paste0(celltype, "_pval") := !!sym(pval_col))
     } else NULL
   })
   filtered_tables <- compact(filtered_tables)
