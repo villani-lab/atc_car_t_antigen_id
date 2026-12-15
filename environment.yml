@@ -1,0 +1,46 @@
+# Software environment for this repository, pinned to the versions used for the analyses and figures.
+# Python and R in one conda environment (the R `anndata` package reads .h5ad files through reticulate).
+# inferCNV (Supp. Fig. 2I) was run in a separate R 4.5 environment: environment_infercnv.yml.
+#
+#   conda env create -f environment.yml
+#   conda activate atc_car_t
+name: atc_car_t
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - pip
+  # R: figure scripts, DESeq2, inferCNV inputs
+  - r-base=4.4.3
+  - r-tidyverse=2.0.0
+  - r-anndata=0.7.5.6
+  - r-reticulate=1.46.0
+  - r-ggrepel=0.9.8
+  - r-ggrastr=1.0.2
+  - r-ape=5.8_1
+  - r-matrix=1.7_5
+  - bioconductor-deseq2=1.46.0
+  - bioconductor-limma=3.62.1        # pseudobulk marker statistics (called from Python via rpy2)
+  - poppler                          # pdftoppm: PNG copies of the R figures
+  - pip:
+    - numpy==2.2.6
+    - pandas==2.3.2
+    - scipy==1.15.3
+    - scanpy==1.11.4
+    - anndata==0.11.4
+    - h5py==3.14.0
+    - matplotlib==3.10.6
+    - openpyxl==3.1.5
+    - pillow==11.3.0
+    - scikit-learn==1.7.1
+    - scikit-misc==0.5.1             # seurat_v3 highly variable genes
+    - harmonypy==0.0.10
+    - igraph==0.11.9
+    - leidenalg==0.10.2
+    - palantir==1.4.5
+    - fa2-modified==0.4              # ForceAtlas2 layout
+    - pegasuspy==1.10.2
+    - pegasusio==0.10.0
+    - rpy2==3.6.3
+    - git+https://github.com/villani-lab/pseudobulk.git@bdc4bbe

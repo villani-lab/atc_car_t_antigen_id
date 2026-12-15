@@ -1,0 +1,11 @@
+# inferCNV environment (analysis/infercnv/infercnv_run.R and infercnv_replot_hcl.R), pinned to the versions used.
+#
+#   conda env create -f environment_infercnv.yml
+#   conda activate atc_car_t_infercnv
+name: atc_car_t_infercnv
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.5.3
+  - bioconductor-infercnv=1.26.0
