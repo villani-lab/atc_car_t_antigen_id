@@ -24,6 +24,7 @@ tableS3 <- function(){
 }
 
 ## ---- S4: marker genes for the nine major lineages (AUROC + pseudobulk log2FC / P value), log2FC > 1 & P < 0.01
+## Note: the "_adj_pval" columns hold the UNADJUSTED pseudobulk limma P value (pseudobulk_p_val), as in the published table.
 tableS4 <- function(){
   de_res <- read.csv("data/analysis/ATC_PTC_healthy_final/all_cells_r2/pb/filtered_de_results.csv")
   df <- de_res %>% rename(gene = featurekey)
