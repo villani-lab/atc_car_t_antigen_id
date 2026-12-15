@@ -59,7 +59,7 @@ lfc_scatter_dediff4 <- function(cc, save_pdf, height, de_dir="data/revisions/ded
   df <- read.csv(file.path(de_dir, paste0(cc,"_vs_HTA_final_results.csv")))
   sig <- df$percent_non_zero_cells>20 & df$log2FoldChange>2 & !is.na(df$padj) & df$padj<0.1
   surf <- sig & (df$surface_coding %in% c(TRUE,"True","TRUE","true"))
-  df$highlight <- "grey"; df$highlight[sig] <- "#f15a29"; df$highlight[surf] <- "#8dc63f"
+  df$highlight <- "grey"; df$highlight[sig] <- "#f15a29"; df$highlight[surf] <- "#40E0D0"
   df$label <- ifelse(surf, df$gene, NA)
   if (cc=="ATC") df$label <- ifelse(df$gene=="ICAM1", "ICAM1", df$label)   # ICAM1: manual label, ATC only
   p <- ggplot(df, aes(percent_non_zero_cells, log2FoldChange)) +

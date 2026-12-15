@@ -21,7 +21,7 @@ figS4D <- function(){
   # left: mesenchymal dedifferentiated
   df <- read.csv(file.path(REV, "mesench_vs_HTA_v5", "ATC_vs_HTA_final_results.csv"))
   sig <- df$percent_non_zero_cells > 20 & df$log2FoldChange > 2 & !is.na(df$padj) & df$padj < 0.1
-  df$highlight <- "grey"; df$highlight[sig] <- "#f15a29"; df$highlight[sig & istrue(df$surface_coding)] <- "#8dc63f"
+  df$highlight <- "grey"; df$highlight[sig] <- "#f15a29"; df$highlight[sig & istrue(df$surface_coding)] <- "#40E0D0"
   df$label <- ifelse(sig & istrue(df$surface_coding), df$gene, NA); df$label <- ifelse(df$gene == "ICAM1", "ICAM1", df$label)
   p <- ggplot(df, aes(percent_non_zero_cells, log2FoldChange)) + geom_point(aes(color = highlight)) + scale_color_identity() +
     geom_hline(yintercept = c(0, 2), linetype = "dashed") + geom_vline(xintercept = 20, linetype = "dashed") +
@@ -33,7 +33,7 @@ figS4D <- function(){
   df <- read.csv(file.path(REV, "isg_high_vs_HTA_v5", "ATC_vs_HTA_ISG_final_results.csv"))
   sig  <- df$percent_non_zero_cells > 20 & df$log2FoldChange > 2 & !is.na(df$padj) & df$padj < 0.1
   surf <- sig & istrue(df$surface_coding)
-  df$highlight <- "grey"; df$highlight[sig] <- "#f15a29"; df$highlight[surf] <- "#8dc63f"
+  df$highlight <- "grey"; df$highlight[sig] <- "#f15a29"; df$highlight[surf] <- "#40E0D0"
   df$label <- ifelse(surf, df$gene, NA)
   cat("ISG-high surface targets:", paste(df$gene[surf][order(-df$log2FoldChange[surf])], collapse = ", "), "\n")
   set.seed(1)
